@@ -125,6 +125,16 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 
 [`/statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug. It also compiles a Lean 4 proof into a lemma dependency flowchart and proof tree, flagging unproven gaps, failing steps, native code, and custom axioms.
 
+## Battle-test an MCP server with `/poteto-war`
+
+If you ship an MCP server or a live chat bot backed by MCP tools, run:
+
+```text
+/poteto-war assault this local mcp server and verify live ClickHouse traces
+```
+
+[`/poteto-war`](../../skills/poteto-war/SKILL.md) wires native PostHog `$mcp_tool_call` telemetry into your server, launches five parallel adversarial fighter subagents against an isolated local war server (plus an optional sixth lane for live multichannel bot correlation against `$ai_generation`), queries ClickHouse back out through the PostHog MCP, runs a live PII and secret leak scan across server and browser events, fixes discovered root causes in disjoint tracks, and proves the Round 1 to Round 2 delta before production.
+
 ## Open the PR
 
 ```text
